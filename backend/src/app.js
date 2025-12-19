@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { connectToSocket } from "./controllers/socketManager.js";
 import cors from "cors";
 import userRoutes from "./routes/users.routes.js";
+import dotenv from "dotenv";
 
 const app = express();
 const server = createServer(app);
@@ -16,11 +17,11 @@ app.use(express.json({ limit: "40kb" }));
 app.use(express.urlencoded({ limit: "40kb", extended: true }));
 
 app.use("/api/v1/users", userRoutes);
+dotenv.config();
 
 const start = async () => {
     try {
-        // FIX: Added try-catch block to handle connection errors
-        const connectionDb = await mongoose.connect("mongodb+srv://ishanisinghncr_db_user:VEs7XsOTfiwvJp3z@cluster0.z6ljypr.mongodb.net/");
+         const connectionDb = await mongoose.connect(process.env.MONGO_URI);
         
         console.log(`MONGO Connected DB Host: ${connectionDb.connection.host}`);
         
@@ -29,7 +30,7 @@ const start = async () => {
         });
     } catch (error) {
         console.error("CRITICAL ERROR: Could not connect to MongoDB");
-        console.error(error); // This will print the exact reason for the crash
+        console.error(error); 
     }
 }
 
