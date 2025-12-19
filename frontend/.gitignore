@@ -1,0 +1,13 @@
+node_modules/
+**/node_modules/
+.env
+
+# environment files
+.env
+
+# build output
+dist/
+build/
+
+# OS junk
+.DS_Store
