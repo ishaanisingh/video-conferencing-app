@@ -46,7 +46,6 @@ export const AuthProvider = ({ children }) => {
                 password: password
             });
 
-            console.log(request.data)
 
             if (request.status === httpStatus.OK) {
                 localStorage.setItem("token", request.data.token);
